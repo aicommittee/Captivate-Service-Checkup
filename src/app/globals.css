@@ -1,26 +1,72 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --color-navy: #001E61;
+  --color-navy-light: #0A2D6E;
+  --color-navy-dark: #001549;
+  --color-gold: #F6D44D;
+  --color-gold-light: #FBE88F;
+  --color-cap-green: #80BC00;
+  --color-cap-green-light: #9DD420;
+  --color-cap-red: #E02826;
+  --color-cap-red-light: #F04442;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-slate-50: #F8FAFC;
+  --color-slate-100: #F1F5F9;
+  --color-slate-200: #E2E8F0;
+  --color-slate-300: #CBD5E1;
+  --color-slate-400: #94A3B8;
+  --color-slate-500: #64748B;
+  --color-slate-600: #475569;
+  --color-slate-700: #334155;
+  --color-slate-800: #1E293B;
+  --color-slate-900: #0F172A;
+
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-slate-50);
+  color: var(--color-slate-800);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Captivate gradient - matches the brand circle logo */
+.captivate-gradient {
+  background: radial-gradient(
+    circle at 30% 30%,
+    #F6D44D 0%,
+    #E8A030 25%,
+    #E02826 50%,
+    #8B1A6B 70%,
+    #001E61 100%
+  );
+}
+
+/* Subtle gradient for backgrounds */
+.captivate-gradient-subtle {
+  background: linear-gradient(135deg, #F6D44D08 0%, #E0282608 50%, #001E6108 100%);
+}
+
+/* Status badge styles */
+.badge-pass {
+  background-color: #80BC00;
+  color: white;
+}
+.badge-caution {
+  background-color: #F6D44D;
+  color: #001E61;
+}
+.badge-fail {
+  background-color: #E02826;
+  color: white;
+}
+
+/* Print styles for the report */
+@media print {
+  body { background: white; }
+  .no-print { display: none !important; }
+  .print-break { page-break-before: always; }
 }
